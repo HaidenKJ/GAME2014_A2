@@ -109,8 +109,9 @@ public class PlayerSunny : MonoBehaviour
         if (other.CompareTag("DeathZone") && SpawnPoint != null)
         {
            rb2d.linearVelocity = Vector2.zero;
-           // transform.position = SpawnPoint.position;  
-           SceneManager.LoadScene("SunnyLand"); // Budget restart functionality :)
+           transform.position = SpawnPoint.position;  
+           CameraShake.Instance.Shake();
+           // SceneManager.LoadScene("SunnyLand"); // Budget restart functionality :)
            Debug.Log("Player touched DeathZone");
         }
     }
