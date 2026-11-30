@@ -55,13 +55,13 @@ public class BaseEnemy : MonoBehaviour
 
 
 
-    void OnCollisionStay2D(Collision2D col)
+    void OnCollisionStay2D(Collision2D Wall)
     {
-        foreach (ContactPoint2D c in col.contacts)
+        foreach (ContactPoint2D current in Wall.contacts)
         {
-            if (Mathf.Abs(c.normal.x) > 0.5f)
+            if (Mathf.Abs(current.normal.x) > 0.5f)
             {
-                direction = c.normal.x > 0 ? 1 : -1;
+                direction = current.normal.x > 0 ? 1 : -1;
                 break;
             }
         }
