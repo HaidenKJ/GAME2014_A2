@@ -1,3 +1,4 @@
+using Shapes2D;
 using UnityEngine;
 
 public class PlayerSunny : MonoBehaviour
@@ -7,6 +8,8 @@ public class PlayerSunny : MonoBehaviour
     public Transform SpawnPoint;
     public bool isGrounded;
     public bool isJumping;
+    public Transform groundCheck;
+    public LayerMask groundLayer;   
 
     [Header("Joystick Sense - Default = Horizontal(0.2) & Vertical(0.15)")]
     [Range(0f,1f)] public float JoystickHorizontalSensitivity = 0.2f;
@@ -36,6 +39,21 @@ public class PlayerSunny : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        RaycastHit2D hit = Physics2D.Linecast(transform.position, groundCheck.position, groundLayer);
+        Debug.DrawLine(transform.position, groundCheck.position, hit.collider != null ? Color.red : Color.green);
+
+        if (hit.collider != null)
+        {
+            isGrounded = true;
+            isJumping = false;
+            Debug.Log("Player can jump!");
+        }
+        else
+        {
+            isGrounded = false;
+            Debug.Log("Player cannot jump");
+        }
+        
         Move();
     }
 
@@ -74,14 +92,14 @@ public class PlayerSunny : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        isGrounded = true;
-        isJumping = false;
+        // isGrounded = true;
+        // isJumping = false;
     
     }
 
     void OnCollisionExit2D(Collision2D collision)
     {
-        isGrounded = false;
+        // isGrounded = false;
 
     }
 
