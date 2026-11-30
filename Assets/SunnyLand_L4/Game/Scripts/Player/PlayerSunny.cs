@@ -1,5 +1,6 @@
 using Shapes2D;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerSunny : MonoBehaviour
 {
@@ -46,12 +47,12 @@ public class PlayerSunny : MonoBehaviour
         {
             isGrounded = true;
             isJumping = false;
-            Debug.Log("Player can jump!");
+            // Debug.Log("Player can jump!");
         }
         else
         {
             isGrounded = false;
-            Debug.Log("Player cannot jump");
+            // Debug.Log("Player cannot jump");
         }
         
         Move();
@@ -108,7 +109,8 @@ public class PlayerSunny : MonoBehaviour
         if (other.CompareTag("DeathZone") && SpawnPoint != null)
         {
            rb2d.linearVelocity = Vector2.zero;
-           transform.position = SpawnPoint.position;   
+           // transform.position = SpawnPoint.position;  
+           SceneManager.LoadScene("SunnyLand"); // Budget restart functionality :)
            Debug.Log("Player touched DeathZone");
         }
     }
