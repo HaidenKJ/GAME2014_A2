@@ -97,6 +97,15 @@ public class PlayerSunny : MonoBehaviour
             rb2d.AddForce(Vector2.up * VerticalForce * Time.deltaTime);
             isJumping = true;
             Anim.SetInteger("AnimState" , 2);
+            if (SoundManagerS.Instance != null) SoundManagerS.Instance.PlayJump(); // Plays the jump sound
+        }
+
+        if (isGrounded && Mathf.Abs(joystick.Horizontal) > JoystickHorizontalSensitivity) // Only steps while on the ground and actually moving
+        {
+            if (SoundManagerS.Instance != null) 
+            {
+                SoundManagerS.Instance.PlayFootstep();
+            }
         }
     }
 
