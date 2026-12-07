@@ -20,21 +20,30 @@ public class PlayerSunny : MonoBehaviour
     [SerializeField] public float HorizontalForce = 500f;
     [SerializeField] public float VerticalForce = 10000f;
 
+    [Header("Health")]
+    [SerializeField] int deathZoneDamage = 20; // HP lost each time the player touches a DeathZone
+
     private Rigidbody2D rb2d;
     private Animator Anim;
     private SpriteRenderer sr;
+    private Health health;
 
     void Awake()
     {
         rb2d = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
         Anim = GetComponent<Animator>();
+        health = GetComponent<Health>();
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void OnEnable()
     {
-        
+        if (health != null) health.OnDied += Respawn; // Listens for health reaching 0
+    }
+
+    void OnDisable()
+    {
+        if (health != null) health.OnDied -= Respawn; // Stops listening
     }
 
     // Update is called once per frame
@@ -91,17 +100,13 @@ public class PlayerSunny : MonoBehaviour
         }
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    void Respawn()
     {
-        // isGrounded = true;
-        // isJumping = false;
-    
-    }
+        // rb2d.linearVelocity = Vector2.zero;
+        // transform.position = SpawnPoint.position;
+        // health.Heal(health.Max); // Refills health
 
-    void OnCollisionExit2D(Collision2D collision)
-    {
-        // isGrounded = false;
-
+        SceneManager.LoadScene("SunnyLand"); // Budget restart functionality :)
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -111,7 +116,7 @@ public class PlayerSunny : MonoBehaviour
            rb2d.linearVelocity = Vector2.zero;
            transform.position = SpawnPoint.position;  
            CameraShake.Instance.Shake();
-           // SceneManager.LoadScene("SunnyLand"); // Budget restart functionality :)
+           if (health != null) health.TakeDamage(deathZoneDamage); // Lose HP when touching a DeathZone
            Debug.Log("Player touched DeathZone");
         }
     }

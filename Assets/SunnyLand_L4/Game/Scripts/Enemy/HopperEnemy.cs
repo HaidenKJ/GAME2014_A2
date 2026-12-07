@@ -18,3 +18,5 @@ public class HopperEnemy : BaseEnemy
         }
     }
 }
+
+// Wanna add groundcheck and jump animation to this, but first I wanna finish the Lab
