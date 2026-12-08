@@ -265,6 +265,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 333857004}
+  - component: {fileID: 333857005}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -290,6 +291,31 @@ Transform:
   - {fileID: 1355692711}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &333857005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 333857003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c7cc9ec5bc8e254b9b1de6c69866360, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
+  musicClip: {fileID: 8300000, guid: 0c735ca75068c3f4e86594e1f4fd3305, type: 3}
+  playMusicOnStart: 1
+  musicVolume: 0.4
+  footstepSfx:
+  - {fileID: 8300000, guid: 4c83d54f663ff124ab7c6944b42368b6, type: 3}
+  - {fileID: 8300000, guid: c65edf60b1a89f0429018aebbb69792e, type: 3}
+  jumpSfx: {fileID: 8300000, guid: a5097b1898ab7984f99714db1da1a76c, type: 3}
+  damageSfx: {fileID: 8300000, guid: cddeb4fddc5788842ad079e487a6c409, type: 3}
+  sfxVolume: 0.3
+  footstepVolume: 0.5
+  pitchVariation: 0.08
+  footstepInterval: 0.35
+  jumpCooldown: 0.3
 --- !u!1 &335522626
 GameObject:
   m_ObjectHideFlags: 0
