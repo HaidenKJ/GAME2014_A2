@@ -18,7 +18,15 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private string htpTrigger = "HTP";
     [SerializeField] private AnimationClip htpClip;
 
+    [Header("Level Select")]
+    [SerializeField] private GameObject levelSelectPanel; // Panel holding the Level 1/2/3 buttons and a Back button
+
     private bool isTransitioning = false; // prevents multiple button presses from triggering multiple scene loads
+
+    void Start()
+    {
+        if (levelSelectPanel != null) levelSelectPanel.SetActive(false); // Hidden until the Levels button is pressed
+    }
 
     public void OnPlayPressed()
     {
@@ -34,6 +42,27 @@ public class MenuManager : MonoBehaviour
         isTransitioning = true;
 
         StartCoroutine(PlayThenLoad(htpAnim, htpTrigger, htpClip, instructionsSceneIndex));
+    }
+
+    // Level Select: hook "Levels" button -> OnLevelSelectPressed, "Back" -> OnLevelSelectBack,
+    // and each level button -> OnLevelPressed with its Build Settings index (2, 3, 4)
+    public void OnLevelSelectPressed()
+    {
+        if (isTransitioning || levelSelectPanel == null) return;
+        levelSelectPanel.SetActive(true);
+    }
+
+    public void OnLevelSelectBack()
+    {
+        if (levelSelectPanel != null) levelSelectPanel.SetActive(false);
+    }
+
+    public void OnLevelPressed(int levelIndex)
+    {
+        if (isTransitioning) return;
+        isTransitioning = true;
+
+        LoadByIndex(levelIndex);
     }
 
     private IEnumerator PlayThenLoad(Animator anim, string trigger, AnimationClip clip, int sceneIndex)

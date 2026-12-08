@@ -1,16 +1,20 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class LevelSelect : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void LoadLevel(int buildIndex)
     {
-        
+        if (buildIndex < 0 || buildIndex >= SceneManager.sceneCountInBuildSettings)
+        {
+            Debug.LogError("Build index " + buildIndex + " is not in Build Settings. Scene count: " + SceneManager.sceneCountInBuildSettings);
+            return;
+        }
+        SceneManager.LoadScene(buildIndex);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void LoadScene(string sceneName)
     {
-        
+        SceneManager.LoadScene(sceneName);
     }
 }

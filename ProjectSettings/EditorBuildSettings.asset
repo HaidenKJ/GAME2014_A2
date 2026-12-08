@@ -22,12 +22,15 @@ EditorBuildSettings:
     guid: dac8c06757c43d649babd095fa03677e
   - enabled: 1
     path: Assets/Game/Scenes/GameScenes/Demo/DGame3.unity
-    guid: 8447d37621a1e0241896b48ed43a47f9
+    guid: 6129ba9941658854bbe9a731be9eb5e6
   - enabled: 1
     path: Assets/Game/Scenes/MenuScenes/GameOver.unity
     guid: 956314dc470662f4f9d2dec58241edcd
   - enabled: 1
     path: Assets/Game/Scenes/MenuScenes/Win.unity
+    guid: afa6e2459367fd54c981f51c2c8e0c3c
+  - enabled: 1
+    path: Assets/Game/Scenes/MenuScenes/LevelSelect.unity
     guid: eed20f3467e54194395f762bc8fc7eb6
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
