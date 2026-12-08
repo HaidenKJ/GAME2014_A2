@@ -1,4 +1,3 @@
-using Shapes2D;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -20,16 +19,20 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] public float HorizontalForce = 500f;
     [SerializeField] public float VerticalForce = 10000f;
 
-    [Header("A2Health")]
+    [Header("Health")]
     [SerializeField] int deathZoneDamage = 20; 
 
-    [Header("Stomp")]
+    [Header("Stomp / Enemy Hits")]
     [SerializeField] float stompBounce = 8f;
-    [SerializeField] int enemyDamage = 10;
+    [SerializeField] int enemyDamage = 75;                    
+    [SerializeField] Vector2 knockback = new Vector2(6f, 5f); 
+    [SerializeField] float hurtCooldown = 1f; // I-frames
+
     private Rigidbody2D rb2d;
     private Animator Anim;
     private SpriteRenderer sr;
     private A2Health A2Health;
+    private float nextHurtTime;
 
     void Awake()
     {
@@ -59,12 +62,10 @@ public class PlayerScript : MonoBehaviour
         {
             isGrounded = true;
             isJumping = false;
-            // Debug.Log("Player can jump!");
         }
         else
         {
             isGrounded = false;
-            // Debug.Log("Player cannot jump");
         }
         
         Move();
@@ -91,7 +92,6 @@ public class PlayerScript : MonoBehaviour
         else if (!isJumping)
         {
             Anim.SetInteger("AnimState", 0);
-   
         }
 
         if (joystick.Vertical > JoystickVerticalSensitivity && isGrounded)
@@ -114,7 +114,7 @@ public class PlayerScript : MonoBehaviour
 
     void Respawn()
     {
-        PlayerPrefs.SetInt(LevelTracker.LastLevelKey, SceneManager.GetActiveScene().buildIndex); // So Play Again/Next Level know where the player is were
+        PlayerPrefs.SetInt(LevelTracker.LastLevelKey, SceneManager.GetActiveScene().buildIndex); // So Play Again/Next Level know which level the player was on
         SceneManager.LoadScene("GameOver");
     }
 
@@ -133,7 +133,10 @@ public class PlayerScript : MonoBehaviour
         if (CameraShake.Instance != null) CameraShake.Instance.Shake();
     }
 
-    private void OnCollisionEnter2D(Collision2D col)
+    private void OnCollisionEnter2D(Collision2D col) => HandleEnemy(col);
+    private void OnCollisionStay2D(Collision2D col) => HandleEnemy(col); // Still hurts if the player keeps touching the enemy
+
+    void HandleEnemy(Collision2D col)
     {
         if (!col.gameObject.CompareTag("Enemy")) return;
 
@@ -144,6 +147,14 @@ public class PlayerScript : MonoBehaviour
             rb2d.linearVelocity = new Vector2(rb2d.linearVelocity.x, stompBounce);
             Debug.Log("Enemy boinked!");
         }
-        else if (A2Health != null) A2Health.TakeDamage(enemyDamage); 
+        else if (Time.time >= nextHurtTime) // Side hit = hurt, with a cooldown so it doesn't drain health every frame
+        {
+            nextHurtTime = Time.time + hurtCooldown;
+            if (A2Health != null) A2Health.TakeDamage(enemyDamage);
+
+            float dir = transform.position.x < col.transform.position.x ? -1f : 1f; // Push away from the enemy
+            rb2d.linearVelocity = new Vector2(dir * knockback.x, knockback.y);
+            if (CameraShake.Instance != null) CameraShake.Instance.Shake();
+        }
     }
 }
