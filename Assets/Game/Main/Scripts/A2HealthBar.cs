@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Health))]
+[RequireComponent(typeof(A2Health))]
 public class A2HealthBar : MonoBehaviour
 {
     [Header("Bar")]
@@ -13,14 +13,14 @@ public class A2HealthBar : MonoBehaviour
     [SerializeField] Color fullColor = Color.green; 
     [SerializeField] Color lowColor = Color.red; 
 
-    Health health;
+    A2Health health;
     Transform root;
     Transform fill;
     SpriteRenderer fillSr;
 
     void Awake()
     {
-        health = GetComponent<Health>();
+        health = GetComponent<A2Health>();
 
         Texture2D tex = new Texture2D(1, 1);
         tex.SetPixel(0, 0, Color.white);
