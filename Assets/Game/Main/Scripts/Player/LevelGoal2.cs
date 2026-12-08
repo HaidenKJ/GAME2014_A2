@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// End-of-level goal: touching it saves which level you were on and goes to GameOver
 public class LevelGoal2 : MonoBehaviour
 {
     void OnTriggerEnter2D(Collider2D other)
