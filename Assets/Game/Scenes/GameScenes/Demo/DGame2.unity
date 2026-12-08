@@ -687,10 +687,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: BlueSlime
       objectReference: {fileID: 0}
-    - target: {fileID: 2067128418799979357, guid: 287da4233e0975f42a98a0f1a80600d0, type: 3}
-      propertyPath: m_TagString
-      value: Enemy
-      objectReference: {fileID: 0}
     - target: {fileID: 7125682045022891113, guid: 287da4233e0975f42a98a0f1a80600d0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 16.006187

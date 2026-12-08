@@ -7,6 +7,7 @@ public class LevelGoal2 : MonoBehaviour
     {
         if (other.GetComponentInParent<PlayerScript>() == null) return;
         PlayerPrefs.SetInt(LevelTracker.LastLevelKey, SceneManager.GetActiveScene().buildIndex);
+        ScoreManager.KeepScore = true; 
         SceneManager.LoadScene("DGame2");
     }
 }

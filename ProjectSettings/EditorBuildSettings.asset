@@ -26,5 +26,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Game/Scenes/MenuScenes/GameOver.unity
     guid: 956314dc470662f4f9d2dec58241edcd
+  - enabled: 1
+    path: Assets/Game/Scenes/MenuScenes/Win.unity
+    guid: eed20f3467e54194395f762bc8fc7eb6
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
