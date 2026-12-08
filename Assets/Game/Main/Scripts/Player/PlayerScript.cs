@@ -21,8 +21,11 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] public float VerticalForce = 10000f;
 
     [Header("A2Health")]
-    [SerializeField] int deathZoneDamage = 20; // HP lost each time the player touches a DeathZone
+    [SerializeField] int deathZoneDamage = 20; 
 
+    [Header("Stomp")]
+    [SerializeField] float stompBounce = 8f;
+    [SerializeField] int enemyDamage = 10;
     private Rigidbody2D rb2d;
     private Animator Anim;
     private SpriteRenderer sr;
@@ -43,7 +46,7 @@ public class PlayerScript : MonoBehaviour
 
     void OnDisable()
     {
-        if (A2Health != null) A2Health.OnDied -= Respawn; // Stops listening
+        if (A2Health != null) A2Health.OnDied -= Respawn; 
     }
 
     // Update is called once per frame
@@ -100,7 +103,7 @@ public class PlayerScript : MonoBehaviour
             if (SoundManager.Instance != null) SoundManager.Instance.PlayJump(); // Plays the jump sound
         }
 
-        if (isGrounded && Mathf.Abs(joystick.Horizontal) > JoystickHorizontalSensitivity) // Only steps while on the ground and actually moving
+        if (isGrounded && Mathf.Abs(joystick.Horizontal) > JoystickHorizontalSensitivity) 
         {
             if (SoundManager.Instance != null) 
             {
@@ -111,18 +114,36 @@ public class PlayerScript : MonoBehaviour
 
     void Respawn()
     {
+        PlayerPrefs.SetInt(LevelTracker.LastLevelKey, SceneManager.GetActiveScene().buildIndex); // So Play Again/Next Level know where the player is were
         SceneManager.LoadScene("GameOver");
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("DeathZone") && SpawnPoint != null)
+        if (!other.CompareTag("DeathZone")) return;
+
+        if (A2Health != null) A2Health.TakeDamage(deathZoneDamage); // Damage first so nothing below can skip it
+
+        if (SpawnPoint != null)
         {
-           rb2d.linearVelocity = Vector2.zero;
-           transform.position = SpawnPoint.position;  
-           CameraShake.Instance.Shake();
-           if (A2Health != null) A2Health.TakeDamage(deathZoneDamage); // Lose HP when touching a DeathZone
-           Debug.Log("Player touched DeathZone");
+            rb2d.linearVelocity = Vector2.zero;
+            transform.position = SpawnPoint.position;
         }
+
+        if (CameraShake.Instance != null) CameraShake.Instance.Shake();
+    }
+
+    private void OnCollisionEnter2D(Collision2D col)
+    {
+        if (!col.gameObject.CompareTag("Enemy")) return;
+
+        if (col.GetContact(0).normal.y > 0.5f) // Player needs to hit enemy from above to stomp it, not from the side or below
+        {
+            Destroy(col.gameObject);
+            ScoreManager.AddKill(50);
+            rb2d.linearVelocity = new Vector2(rb2d.linearVelocity.x, stompBounce);
+            Debug.Log("Enemy boinked!");
+        }
+        else if (A2Health != null) A2Health.TakeDamage(enemyDamage); 
     }
 }

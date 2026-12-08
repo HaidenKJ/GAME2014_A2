@@ -24,7 +24,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4427472946853307961}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -18.35, y: 3.41, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -50,7 +50,7 @@ GameObject:
   - component: {fileID: 7025207413368672499}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -242,6 +242,8 @@ MonoBehaviour:
   HorizontalForce: 500
   VerticalForce: 10000
   deathZoneDamage: 20
+  stompBounce: 8
+  enemyDamage: 10
 --- !u!114 &2777764578679439647
 MonoBehaviour:
   m_ObjectHideFlags: 0
