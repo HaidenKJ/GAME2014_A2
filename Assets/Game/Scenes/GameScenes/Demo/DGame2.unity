@@ -570,7 +570,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c7cc9ec5bc8e254b9b1de6c69866360, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
-  musicClip: {fileID: 8300000, guid: 0c735ca75068c3f4e86594e1f4fd3305, type: 3}
+  musicClip: {fileID: 8300000, guid: f38ede76887203c4a92d42b7cddf489c, type: 3}
   playMusicOnStart: 1
   musicVolume: 0.4
   footstepSfx:

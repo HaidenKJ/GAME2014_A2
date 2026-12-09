@@ -130,7 +130,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pickup
   points: 10
-  pickupSfx: {fileID: 0}
+  pickupSfx: {fileID: 8300000, guid: a081c38eb562ed847850e6f1211f1754, type: 3}
   bobHeight: 0.15
 --- !u!61 &3892579865898922804
 BoxCollider2D:
